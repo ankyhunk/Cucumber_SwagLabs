@@ -51,10 +51,7 @@ public class SubmitOrderTest extends BaseTest{
 	public void OrderHistoryTest(PurchaseOrder order) {
 		placeOrder(order).getConfirmationMessage();
 		CartPage cartPage = new ProductCatalogue(driver).goToCart();
-		Assert.assertTrue(driver.getCurrentUrl().contains("cart.html"),"Cart page did not open");
-		for (String product : order.getProductName()) {
-			Assert.assertFalse(cartPage.verifyProductDisplay(product),product+" still in cart after order");
-		}
+		Assert.assertTrue(cartPage.isEmpty(),"Cart is not empty after order");
 	}
 	@DataProvider
 	public Object[][] getData() throws IOException
