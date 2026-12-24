@@ -1,0 +1,9 @@
+# Build output and reports
+target/
+test-output/
+reports/
+
+# Eclipse project files (recreated by importing the Maven project)
+.classpath
+.project
+.settings/
