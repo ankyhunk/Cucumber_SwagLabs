@@ -1,0 +1,42 @@
+name: Cucumber Tests
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout your repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Set up Java (Update java-version to match your pom.xml)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # 3. Install Google Chrome on the Linux runner
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v2
+
+      # 4. Run the Cucumber scenarios via Maven
+      - name: Run Cucumber Tests
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+        run: mvn clean test -Dbrowser=chromeheadless
+
+      # 5. Upload the Cucumber report (runs even if tests fail)
+      - name: Upload Cucumber Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: target/cucumber.html
