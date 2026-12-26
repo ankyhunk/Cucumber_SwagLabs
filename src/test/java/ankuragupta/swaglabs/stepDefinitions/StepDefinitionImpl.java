@@ -31,9 +31,9 @@ public class StepDefinitionImpl extends BaseTest {
 		launchApplication();
 	}
 
-	@Given("^Logged in with username (.+) and password (.+)$")
-	public void logged_in_with_username_and_password(String username, String password) {
-		productCatalogue = landingPage.loginApplication(username, password);
+	@Given("Logged in as {word}")
+	public void logged_in_as(String username) {
+		productCatalogue = landingPage.loginApplication(username, dotenv.get("SAUCE_PASSWORD"));
 	}
 
 	@When("^I add product (.+) to Cart$")

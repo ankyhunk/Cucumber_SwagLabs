@@ -3,12 +3,10 @@ package ankuragupta.swaglabs.pageobjects;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
 import ankuragupta.swaglabs.AbstractComponents.AbstractComponent;
 
 public class CheckoutPage extends AbstractComponent{
-	WebDriver driver;
 	
 	@FindBy(id="first-name")
 	WebElement firstName;
@@ -21,8 +19,6 @@ public class CheckoutPage extends AbstractComponent{
 	
 	public CheckoutPage(WebDriver driver) {
 		super(driver);
-		this.driver=driver;
-		PageFactory.initElements(driver, this);
 	}
 
 	public void fillDetails() {
