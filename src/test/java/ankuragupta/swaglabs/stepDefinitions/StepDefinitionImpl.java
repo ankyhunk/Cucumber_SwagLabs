@@ -31,6 +31,11 @@ public class StepDefinitionImpl extends BaseTest {
 		launchApplication();
 	}
 
+	@Given("Logged in")
+	public void logged_in() {
+		productCatalogue = landingPage.loginApplication(dotenv.get("SAUCE_USERNAME"), dotenv.get("SAUCE_PASSWORD"));
+	}
+	
 	@Given("Logged in as {word}")
 	public void logged_in_as(String username) {
 		productCatalogue = landingPage.loginApplication(username, dotenv.get("SAUCE_PASSWORD"));
@@ -55,30 +60,21 @@ public class StepDefinitionImpl extends BaseTest {
 	@Then("{string} message is displayed on OrderPage")
 	public void message_is_displayed_on_order_page(String expectedMessage) {
 		String confirmMessage = orderPage.getConfirmationMessage();
-		Assert.assertTrue(confirmMessage.equalsIgnoreCase(expectedMessage),
-				"Expected: " + expectedMessage + " but was: " + confirmMessage);
+		Assert.assertTrue(confirmMessage.equalsIgnoreCase(expectedMessage));
 	}
 	
 	@Then("{string} message is displayed")
 	public void message_is_displayed(String expectedMessage) {
 		String actualMessage = landingPage.getErrorMessage();
-		Assert.assertTrue(actualMessage.contains(expectedMessage),
-				"Expected: " + expectedMessage + " but was: " + actualMessage);
+		Assert.assertTrue(actualMessage.contains(expectedMessage));
 	}
 
-	// TestNG's @AfterMethod does not run for Cucumber steps, so close the browser here
 	@After
 	public void closeBrowser(Scenario scenario) {
-		if (driver == null) {
-			return;
+		if (scenario.isFailed()) {
+			byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+			scenario.attach(screenshot, "image/png", scenario.getName());
 		}
-		try {
-			if (scenario.isFailed()) {
-				byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-				scenario.attach(screenshot, "image/png", scenario.getName());
-			}
-		} finally {
-			driver.quit();
-		}
+		driver.quit();
 	}
 }

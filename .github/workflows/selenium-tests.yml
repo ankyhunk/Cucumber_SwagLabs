@@ -30,7 +30,8 @@ jobs:
       # 4. Run the Cucumber scenarios via Maven
       - name: Run Cucumber Tests
         env:
-          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+            SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+            SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
         run: mvn clean test -Dbrowser=chromeheadless
 
       # 5. Upload the Cucumber report (runs even if tests fail)

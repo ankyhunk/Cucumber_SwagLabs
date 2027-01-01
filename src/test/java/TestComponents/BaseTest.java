@@ -12,8 +12,6 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 
 import ankuragupta.swaglabs.pageobjects.LandingPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -23,23 +21,20 @@ public class BaseTest {
 
 	public WebDriver driver;
 	public LandingPage landingPage;
-	// Sauce Demo login: from src/test/resources/.env, or from environment variables on GitHub
 	protected static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
 	private String url;
 
 	public WebDriver initializeDriver() throws IOException
 	{
 		Properties prop = new Properties();
-		String env=System.getProperty("env", "qa").toLowerCase();
 		try (FileInputStream fis = new FileInputStream(System.getProperty("user.dir")
-				+ "/src/test/resources/"+env+".properties")) {
+				+ "/src/test/resources/cucumber.properties")) {
 			prop.load(fis);
 		}
 		url = System.getProperty("url", prop.getProperty("url"));
 
 		String browserName = System.getProperty("browser")!=null ? System.getProperty("browser") :prop.getProperty("browser");
-		//prop.getProperty("browser");
-
+		
 		if (browserName.contains("chrome")) {
 			ChromeOptions options = new ChromeOptions();
 			// Chrome's "Change your password" breach warning (secret_sauce is a known leaked password) blocks clicks
@@ -49,8 +44,8 @@ public class BaseTest {
 			WebDriverManager.chromedriver().setup();
 			if (browserName.contains("headless")) {
 				options.addArguments("--headless=new"); // Runs Chrome without a UI
-				options.addArguments("--no-sandbox"); // Bypasses OS security model (required in many containers)
-				options.addArguments("--disable-dev-shm-usage"); // Overcomes limited resource problems in Linux
+				options.addArguments("--no-sandbox");
+				options.addArguments("--disable-dev-shm-usage");
 				options.addArguments("--window-size=1920,1080");
 			}
 			driver = new ChromeDriver(options);
@@ -67,28 +62,16 @@ public class BaseTest {
 		}
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		// maximizing headless Chrome shrinks the window
-		if (!browserName.contains("headless")) {
-			driver.manage().window().maximize();
-		}
+		driver.manage().window().maximize();
 		return driver;
 	}
 
-	@BeforeMethod(alwaysRun=true)
 	public LandingPage launchApplication() throws IOException
 	{
 		driver = initializeDriver();
 		landingPage = new LandingPage(driver);
 		landingPage.goTo(url);
 		return landingPage;
-	}
-
-	@AfterMethod(alwaysRun=true)
-	public void tearDown()
-	{
-		if (driver != null) {
-			driver.quit();
-		}
 	}
 }
 

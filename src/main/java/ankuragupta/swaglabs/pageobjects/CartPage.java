@@ -1,6 +1,5 @@
 package ankuragupta.swaglabs.pageobjects;
 
-import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.WebDriver;
@@ -23,18 +22,6 @@ public class CartPage extends AbstractComponent{
 	public Boolean verifyProductDisplay(String product) {
 		Boolean match = cartProd.stream().anyMatch(products -> products.getText().equalsIgnoreCase(product));
 		return match;
-	}
-
-	public boolean isEmpty() {
-		// the Checkout button shows the cart page has loaded, so there is no need to wait for items
-		checkOut.isDisplayed();
-		Duration implicitWait = driver.manage().timeouts().getImplicitWaitTimeout();
-		driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-		try {
-			return cartProd.isEmpty();
-		} finally {
-			driver.manage().timeouts().implicitlyWait(implicitWait);
-		}
 	}
 
 	public CheckoutPage goToCheckout() {
