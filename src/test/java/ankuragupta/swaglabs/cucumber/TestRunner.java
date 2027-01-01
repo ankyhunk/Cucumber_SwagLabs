@@ -7,7 +7,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(features="src/test/java/ankuragupta/swaglabs/cucumber",glue="ankuragupta.swaglabs.stepDefinitions",
 monochrome=true, tags = "@Regression or @ErrorValidation", plugin= {"html:target/cucumber.html"})
-public class TestNGTestRunner extends AbstractTestNGCucumberTests{
+public class TestRunner extends AbstractTestNGCucumberTests{
 	@Override
     @DataProvider(parallel = true)
     public Object[][] scenarios() {
